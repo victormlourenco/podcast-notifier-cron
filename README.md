@@ -155,11 +155,54 @@ npm run tail
 
 ## Deploy
 
+### Manual
+
 ```bash
 npm run deploy
 ```
 
 Após o deploy, o Cron Trigger (`*/5 * * * *`) passa a executar automaticamente na Cloudflare.
+
+### Integração GitHub (Cloudflare Workers Builds)
+
+Repositório: [victormlourenco/podcast-notifier-cron](https://github.com/victormlourenco/podcast-notifier-cron)
+
+Deploy automático a cada push no `main` via [Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/).
+
+**1. Instalar o GitHub App da Cloudflare** (conta `victormlourenco`):
+
+https://github.com/apps/cloudflare-workers-and-pages/installations/new
+
+Selecione o repositório `podcast-notifier-cron`.
+
+**2. Conectar o Worker ao repositório:**
+
+https://dash.cloudflare.com/ee6567c3ff181c2a53f6412f9380325f/workers/services/view/podcast-notifier-cron/production/settings/builds
+
+- **Connect** → GitHub → `victormlourenco/podcast-notifier-cron`
+- **Production branch:** `main`
+- **Build command:** *(vazio)*
+- **Deploy command:** `npx wrangler deploy`
+
+> Os secrets do Worker (`TELEGRAM_BOT_TOKEN`, `BUNKER_RSS_URL`, etc.) já configurados na Cloudflare **não** são sobrescritos pelo deploy via Git.
+
+### GitHub Actions (alternativa)
+
+O workflow `.github/workflows/deploy.yml` faz deploy via [wrangler-action](https://github.com/cloudflare/wrangler-action).
+
+Configure os secrets no repositório GitHub (**Settings → Secrets → Actions**):
+
+| Secret | Valor |
+|--------|-------|
+| `CLOUDFLARE_ACCOUNT_ID` | `ee6567c3ff181c2a53f6412f9380325f` |
+| `CLOUDFLARE_API_TOKEN` | Token em [dash.cloudflare.com/profile/api-tokens](https://dash.cloudflare.com/profile/api-tokens) com permissão **Workers Scripts → Edit** |
+
+```bash
+gh secret set CLOUDFLARE_ACCOUNT_ID --body "ee6567c3ff181c2a53f6412f9380325f"
+gh secret set CLOUDFLARE_API_TOKEN
+```
+
+Use **Cloudflare Builds** ou **GitHub Actions** — não os dois ao mesmo tempo, para evitar deploy duplicado.
 
 ## Workers KV
 
