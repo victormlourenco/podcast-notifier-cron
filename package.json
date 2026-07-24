@@ -1,0 +1,21 @@
+{
+  "name": "podcast-notifier-cron",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serverless podcast RSS notifier using Cloudflare Workers, Cron Triggers, and Workers KV",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "typecheck": "tsc --noEmit",
+    "cf-typegen": "wrangler types"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260722.1",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.25.0"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.2.5"
+  }
+}

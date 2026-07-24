@@ -1,0 +1,5 @@
+TELEGRAM_BOT_TOKEN=your-telegram-bot-token
+
+# Secrets por podcast — padrão: {ID}_RSS_URL e {ID}_TELEGRAM_CHAT_IDS
+BUNKER_RSS_URL=https://v2.bnkr.in/rss?token=your-bunker-token
+BUNKER_TELEGRAM_CHAT_IDS=123456789,-1009876543210

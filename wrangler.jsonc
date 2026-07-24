@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "podcast-notifier-cron",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-07-24",
+  "workers_dev": false,
+  "observability": {
+    "enabled": true
+  },
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "PODCAST_KV",
+      "id": "6a583b3ec6bb4021b3cac610edc14409",
+      "preview_id": "909bbe6356af434b8e563ecaf6794c03"
+    }
+  ]
+}
