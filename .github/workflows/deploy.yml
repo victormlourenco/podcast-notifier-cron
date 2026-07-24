@@ -1,9 +1,12 @@
 name: Deploy
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+
+# Para deploy automático via GitHub Actions, adicione o secret CLOUDFLARE_API_TOKEN
+# e descomente o trigger abaixo. Alternativa recomendada: Cloudflare Workers Builds.
+# push:
+#   branches: [main]
 
 concurrency:
   group: deploy-${{ github.ref }}
